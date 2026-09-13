@@ -1,0 +1,36 @@
+# ── 核心与模块由 setup.ps1 按 MANIFEST 锁定版本拉取，不进本仓库 ──
+/core/
+/build/
+
+# 编译产物
+*.exe
+*.pdb
+*.ilk
+*.obj
+*.lib
+*.exp
+/build/
+/bin/
+CMakeCache.txt
+CMakeFiles/
+.vs/
+
+# 运行数据（体积大，各自本地保留）
+/data/
+/logs/
+/Crashes/
+*.log
+
+# 配置里的私密信息（数据库密码等）——只提交 .dist 模板
+configs/*.conf
+!configs/*.conf.dist
+
+# 数据库导出（体积大，按需单独管理）
+sql/*.sql.bak
+
+# 编辑器/系统
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
