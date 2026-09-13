@@ -45,9 +45,9 @@ $CORE = @{
 }
 
 $MODULES = @(
-    @{ Name='mod-playerbots';      Url='https://github.com/mod-playerbots/mod-playerbots.git';        Branch='master'; Commit='b6696bdbd374'; Repo='mod-playerbots' }
-    @{ Name='mod-ollama-chat';     Url='https://github.com/DustinHendrickson/mod-ollama-chat.git';    Branch='main';   Commit='4befe61d4cbc'; Repo='mod-ollama-chat' }
-    @{ Name='mod-solo-collections';Url='https://github.com/haha2345/SoloCollectionsPlatform.git';     Branch='main';   Commit='';             Repo='SoloCollectionsPlatform/mod-solo-collections'; SubDir=$true; SubPath='mod-solo-collections' }
+    @{ Name='mod-playerbots';      Url='https://github.com/chenyifeiai/mod-playerbots.git';       Branch='soulcore-dev'; Commit=''; Repo='mod-playerbots' }
+    @{ Name='mod-ollama-chat';     Url='https://github.com/chenyifeiai/mod-ollama-chat.git';      Branch='soulcore-dev'; Commit=''; Repo='mod-ollama-chat' }
+    @{ Name='mod-solo-collections';Url='https://github.com/chenyifeiai/mod-solo-collections.git';Branch='main';         Commit=''; Repo='mod-solo-collections' }
     @{ Name='mod-playerbots-city-life';   Url='https://github.com/vrzgames/mod-playerbots-city-life.git';   Branch='main'; Commit='ce6a05df450f'; Repo='mod-playerbots-city-life' }
     @{ Name='mod-playerbots-pvp-life';    Url='https://github.com/vrzgames/mod-playerbots-pvp-life.git';    Branch='main'; Commit='0773d80f0a38'; Repo='mod-playerbots-pvp-life' }
     @{ Name='mod-playerbots-wintergrasp'; Url='https://github.com/vrzgames/mod-playerbots-wintergrasp.git'; Branch='main'; Commit='f313a99fb6ae'; Repo='mod-playerbots-wintergrasp' }
@@ -83,10 +83,21 @@ function Sync-Repo {
                 # 单体仓库：启用 sparse-checkout 只取需要的子目录（路径为仓库内相对路径）
                 Invoke-Git -GitArgs @('sparse-checkout','set',$ExtraRepo) -WorkDir $Dest | Out-Null
                 Write-Ok "$Name (sparse: $ExtraRepo)"
-            } elseif (-not $SkipCheckout -and $Commit) {
-                Invoke-Git -GitArgs @('checkout','--quiet',$Commit) -WorkDir $Dest | Out-Null
-                Write-Ok "$Name -> $Commit"
-            } else { Write-Ok "$Name (已更新，未切 commit)" }
+            } elseif ($Commit) {
+                if ($SkipCheckout) { Write-Ok "$Name (已更新，未切 commit)" }
+                else {
+                    Invoke-Git -GitArgs @('checkout','--quiet',$Commit) -WorkDir $Dest | Out-Null
+                    Write-Ok "$Name -> $Commit"
+                }
+            } else {
+                # 无锁定 commit = 我们自己 fork 的分支，直接拉最新
+                $cur = (Invoke-Git -GitArgs @('branch','--show-current') -WorkDir $Dest | Select-Object -First 1)
+                if ($cur -ne $Branch) {
+                    Invoke-Git -GitArgs @('checkout','--quiet',$Branch) -WorkDir $Dest | Out-Null
+                }
+                try { Invoke-Git -GitArgs @('pull','--ff-only') -WorkDir $Dest | Out-Null; Write-Ok "$Name (已拉取 $Branch 最新)" }
+                catch { Write-Warn2 "$Name: 拉取失败（可能有本地未提交改动），保持现状" }
+            }
             return
         } catch { Write-Err "更新 $Name 失败: $_"; return }
     }

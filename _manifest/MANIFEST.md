@@ -28,30 +28,42 @@ git remote add upstream https://github.com/azerothcore/azerothcore-wotlk.git
 
 ### 必须（核心功能）
 
-| 模块 | 仓库 | 分支 | 锁定 commit | 是否我们自己 fork |
+| 模块 | 仓库 | 分支 | 锁定 | 说明 |
 |---|---|---|---|---|
-| `mod-playerbots` | `mod-playerbots/mod-playerbots` | `master` | `b6696bdbd374` | ✅ **是**（dungeon-lead 补丁要改它） |
-| `mod-ollama-chat` | `DustinHendrickson/mod-ollama-chat` | `main` | `4befe61d4cbc` | ✅ **是**（要改造 AI 聊天） |
+| `mod-playerbots` | **`chenyifeiai/mod-playerbots`**（fork） | `soulcore-dev` | 跟随 fork | ✅ 已应用 dungeon-lead 补丁 |
+| `mod-ollama-chat` | **`chenyifeiai/mod-ollama-chat`**（fork） | `soulcore-dev` | 跟随 fork | ✅ 待改造 AI 聊天 |
 
+> 上游分别为 `mod-playerbots/mod-playerbots`（master）与
+> `DustinHendrickson/mod-ollama-chat`（main），已配置为各 fork 的 `upstream` 远程。
 > `mod-playerbots` 另有 `test-staging` 分支（新功能先行测试，可能不稳定）。
-> 当前锁定 `master`，需要尝鲜再切。
+>
+> **注意**：这两个模块的 `Commit` 在 `setup.ps1` 中留空，表示"跟随我们自己的
+> fork 分支"。因为我们已在上面做了改造，锁死上游 commit 会覆盖掉改造。
 
 ### 收藏/幻化
 
-| 模块 | 仓库 | 分支 | 锁定 commit | 说明 |
-|---|---|---|---|---|
-| `mod-solo-collections` | `haha2345/SoloCollectionsPlatform` | `main` | 待定 | ⚠️ 见下方说明 |
+| 模块 | 仓库 | 分支 | 说明 |
+|---|---|---|---|
+| `mod-solo-collections` | **`chenyifeiai/mod-solo-collections`**（fork） | `main` | ✅ 已切出独立历史（516 提交） |
 
-⚠️ **幻化模块的重要变更**：
-- 服务端模块 `haha2345/mod-solo-collections` **已归档**（archived=True），
-  后续开发已并入单体仓库 **`haha2345/SoloCollectionsPlatform`** 的 `mod-solo-collections/` 子目录。
-- **所以不要再 clone 那个归档仓库**，要从 `SoloCollectionsPlatform` 取。
-- 该单体仓库还含客户端插件，服务端只需 `mod-solo-collections/` 子目录。
+⚠️ **幻化模块的结构变更（重要）**：
+- 原服务端模块 `haha2345/mod-solo-collections` **已归档**（archived=True），
+  后续开发并入单体仓库 **`haha2345/SoloCollectionsPlatform`** 的 `mod-solo-collections/` 子目录。
+- 但单体仓库的子目录**没有独立 git 历史**，直接拷贝会导致改造无法追踪。
+- **已处理**：用 `git subtree split -P mod-solo-collections` 从单体仓库切出独立历史
+  （516 提交），推送到 **`chenyifeiai/mod-solo-collections`**。
+  本地模块目录现在就是从这个 fork clone 的，改造可正常 commit/push。
+- `upstream` 已指向单体仓库，日后同步上游：
+  ```powershell
+  cd core\azerothcore-wotlk\modules\mod-solo-collections
+  git fetch upstream
+  # 按需手工合并 upstream/main 中 mod-solo-collections/ 的变化
+  ```
 
-| 组件 | 来源路径 | 用途 |
+| 组件 | 来源 | 用途 |
 |---|---|---|
-| 服务端模块 | `SoloCollectionsPlatform/mod-solo-collections/` | 编进 worldserver |
-| 客户端 AddOn | `SoloCollectionsPlatform/SoloCollections/` 或独立仓库 `haha2345/SoloCollections` | 放进客户端 `Interface/AddOns/` |
+| 服务端模块 | `chenyifeiai/mod-solo-collections` | 编进 worldserver |
+| 客户端 AddOn | `haha2345/SoloCollections` 或 `SoloCollectionsPlatform/SoloCollections/` | 放进客户端 `Interface/AddOns/` |
 
 > **许可证注意**：C++ 部分为 **AGPL-3.0**，AddOn 为 GPL-3.0-or-later。
 > 若 SC7.0 要对外发布，需履行开源义务。
