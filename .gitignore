@@ -34,3 +34,6 @@ sql/*.sql.bak
 *.swp
 Thumbs.db
 desktop.ini
+
+# 嵌套仓库（补丁源，clone 出来的，不作为 submodule）
+patches/mod-playerbots-dungeon-lead/
