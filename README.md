@@ -9,29 +9,50 @@
 ## 快速开始
 
 ```powershell
+cd E:\Soulcore
+
 # 1. 拉取核心与全部模块（按清单锁定版本，幂等可重复执行）
 .\setup.ps1
 
-# 2. 编译
+# 2. 编译（自动载入 MSVC 环境）
 .\build.ps1
+
+# 3. 检查上游是否有更新
+.\check-updates.ps1
 ```
 
 > 首次拉取核心较慢（含全部历史）。只想快速开始可加 `-SkipCheckout`，
 > 但**这会丢失版本锁定**，不建议用于正式构建。
 
+## ⚠️ 位置说明：工作区分两个盘
+
+| 内容 | 位置 |
+|---|---|
+| **源码 + 编译**（本仓库） | **`E:\Soulcore`** |
+| 编译依赖工具 | `D:\bianyi\_依赖工具` |
+| 编译产物 | `E:\Soulcore\build\bin\RelWithDebInfo\worldserver.exe` |
+
+**编译不在 `D:\bianyi` 里**——E 盘空间充裕（373 GB vs D 盘 66.8 GB），
+且 VS Build Tools 装在 `E:\Microsoft`，与构建产物同盘。
+依赖工具留在 D 盘（`build.ps1` 以绝对路径引用）。
+详见 `docs/编译环境说明.md`。
+
 ## 目录结构
 
 ```
-Soulcore/
+E:\Soulcore\
 ├── setup.ps1              一键拉取核心 + 全部模块（按锁定 commit）
 ├── build.ps1              一键 configure + 编译
+├── check-updates.ps1      检查各组件相对上游落后情况
+├── install-update-task.ps1 注册每周自动检查的计划任务
 ├── _manifest/
 │   └── MANIFEST.md        ⭐ 组件清单与 commit 锁定表（防丢核心）
 ├── patches/               我们自己的补丁（含 dungeon-lead）
 ├── configs/               服务端配置（worldserver.conf / playerbots.conf ...）
 ├── sql/                   数据库改动
 ├── lua_scripts/           LUA 脚本
-└── docs/                  版本说明、编译环境说明、排错记录
+├── logs/                  更新检查日志（不进 git）
+└── docs/                  编译环境、改造工作流、上游同步、排错记录
 ```
 
 拉取后会生成：
