@@ -27,6 +27,8 @@ jobs:
   build-ubuntu:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
+    env:
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
 
     steps:
       - name: Checkout Soulcore
@@ -48,7 +50,7 @@ jobs:
       - name: Restore ccache
         uses: actions/cache/restore@v4
         with:
-          path: ~/.ccache
+          path: ${{ github.workspace }}/.ccache
           key: ccache-ubuntu2404-${{ github.event.inputs.build_type || 'Release' }}-${{ hashFiles('_manifest/modules.json') }}-${{ github.run_id }}
           restore-keys: |
             ccache-ubuntu2404-${{ github.event.inputs.build_type || 'Release' }}-${{ hashFiles('_manifest/modules.json') }}-
@@ -57,8 +59,10 @@ jobs:
 
       - name: Configure ccache limits
         run: |
+          mkdir -p "${CCACHE_DIR}"
           ccache --set-config=max_size=4G
           ccache --zero-stats
+          ccache -p | grep -E "cache_dir|max_size" || true
 
       - name: Clone core and enabled modules from _manifest/modules.json
         shell: bash
@@ -128,11 +132,15 @@ jobs:
           cmake --install build
           ccache --show-stats
 
+      - name: Show ccache size before save
+        if: always()
+        run: du -sh "${CCACHE_DIR}" || true
+
       - name: Save ccache (always, even on build failure)
         if: always()
         uses: actions/cache/save@v4
         with:
-          path: ~/.ccache
+          path: ${{ github.workspace }}/.ccache
           key: ccache-ubuntu2404-${{ github.event.inputs.build_type || 'Release' }}-${{ hashFiles('_manifest/modules.json') }}-${{ github.run_id }}
 
       - name: Package release archive

@@ -109,14 +109,14 @@
       "repo": "chenyifeiai/mod-solo-collections",
       "upstream": "haha2345/SoloCollectionsPlatform",
       "branch": "main",
-      "commit": "52d4c8a86aca",
-      "date": "2026-08-19",
+      "commit": "0d666dcd0b32",
+      "date": "2026-12-19",
       "folder": "mod-solo-collections",
       "phase": 1,
       "enabled": true,
       "client_requirement": "optional-addon",
       "manual_sql": "按模块 data/sql 更新（编译时自动归档至 module-sql）",
-      "realism_note": "高版本幻化外观收藏，服务端独立仓；客户端插件从 SoloCollectionsPlatform 提取"
+      "realism_note": "高版本幻化外观收藏，服务端独立仓（已移除两处非标准坐骑钩子以兼容最新分叉核心）；客户端插件从 SoloCollectionsPlatform 提取"
     },
     {
       "id": "mod-aoe-loot",

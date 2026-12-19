@@ -26,7 +26,7 @@
 | `mod-playerbots-pvp-life` | `chenyifeiai/mod-playerbots-pvp-life` | `main` | `0773d80f0a38` | ⚠️ 上游已隐藏/下架，严禁删本仓 |
 | `mod-playerbots-wintergrasp` | `chenyifeiai/mod-playerbots-wintergrasp` | `main` | `e395eb469cca` | ⚠️ 上游已隐藏/下架，严禁删本仓（已适配 12 月新核心接口） |
 | `mod-ah-bot-plus` | `chenyifeiai/mod-ah-bot-plus` | `master` | `f685832994c8` | 改良拍卖行机器人 |
-| `mod-solo-collections` | `chenyifeiai/mod-solo-collections` | `main` | `52d4c8a86aca` | 军团风格幻化与账号收藏服务端 |
+| `mod-solo-collections` | `chenyifeiai/mod-solo-collections` | `main` | `0d666dcd0b32` | 军团风格幻化与账号收藏服务端（已移除两处非标准坐骑钩子以兼容新核心） |
 | `mod-aoe-loot` | `chenyifeiai/mod-aoe-loot` | `master` | `957f9a1a6861` | 群体拾取（已复刻收归名下） |
 | `mod-quest-loot-party` | `chenyifeiai/mod-quest-loot-party` | `master` | `c3955915c76d` | 组队共享任务物品（已复刻收归名下；需验证 PR #16509 钩子） |
 | `mod-account-bound` | `chenyifeiai/mod-account-bound` | `main` | `a5a89a179730` | 账号共享体系（已复刻收归名下；静默同步并排除 `RND` 机器人） |
