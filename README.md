@@ -1,128 +1,43 @@
-# SC7.0 总装仓库（Soulcore）
+# Soulcore 总装仓库（SC7.0 拟真亲友服）
 
-魔兽世界 3.3.5a 单机服务端 —— 基于 **AzerothCore (Playerbot 分叉) + mod-playerbots**，
-整合幻化收藏、AI 聊天、机器人城市生活/PVP 等模块，并包含我们自己的改造。
+魔兽世界 **3.3.5a** 亲友单机联机服务端 —— 基于 **AzerothCore (Playerbot 分叉) + mod-playerbots**，
+坚持 **“分不出真人和机器人”的真实服务器氛围**，并循序渐进融入**不破坏沉浸感的高版本玩法与便利体验**。
 
-> 本仓库**只放我们独有的内容**（清单、补丁、配置、SQL、LUA、文档）。
-> 核心与模块源码**不在本仓库内**，而是按 `_manifest/MANIFEST.md` 锁定版本拉取。
+> 本仓库**只放独有内容**（机读清单、编译工作流、补丁、配置、SQL、文档），核心与模块源码在 **GitHub Actions 云端编译时**按 `_manifest/modules.json` 锁定版本自动拉取。
 
-## 快速开始
+## 当前构建与部署路线（2026-12-19 更新）
 
-```powershell
-cd E:\Soulcore
-
-# 1. 拉取核心与全部模块（按清单锁定版本，幂等可重复执行）
-.\setup.ps1
-
-# 2. 编译（自动载入 MSVC 环境）
-.\build.ps1
-
-# 3. 检查上游是否有更新
-.\check-updates.ps1
+```
+_manifest/modules.json（唯一事实来源，开关控制模块增减）
+        ↓
+GitHub Actions（ubuntu-24.04，带 ccache 缓存，静态编译）
+        ↓
+产物压缩包 soulcore-ubuntu2404-runXX.tar.gz（含 bin / etc / module-sql / BUILD_MANIFEST.txt）
+        ↓
+部署到目标服务器 soulcore.ccwu.cc:/srv/wow（Ubuntu 24.04，8C / 7.6G RAM）
 ```
 
-> 首次拉取核心较慢（含全部历史）。只想快速开始可加 `-SkipCheckout`，
-> 但**这会丢失版本锁定**，不建议用于正式构建。
+> 仓库内原有的 `setup.ps1` / `build.ps1` 等 Windows 本地编译脚本仅保留作历史参考，日常构建已切换为 GitHub 在线编译。
 
-## ⚠️ 位置说明：工作区分两个盘
+## 核心文档导航
 
-| 内容 | 位置 |
+| 文档 | 说明 |
 |---|---|
-| **源码 + 编译**（本仓库） | **`E:\Soulcore`** |
-| 编译依赖工具 | `D:\bianyi\_依赖工具` |
-| 编译产物 | `E:\Soulcore\build\bin\RelWithDebInfo\worldserver.exe` |
+| [`_manifest/modules.json`](./_manifest/modules.json) | 机读组件清单与模块开关（GitHub 编译直接读取） |
+| [`_manifest/MANIFEST.md`](./_manifest/MANIFEST.md) | 人工阅读版核心与一期模块锁定表、真实性铁律 |
+| [`_manifest/TEMPLATE_CATALOGUE.md`](./_manifest/TEMPLATE_CATALOGUE.md) | **全套模板总清单**：15 个原有仓库去留 + 一二三期全部模块模板 + 真实感黑名单 |
+| [`.github/workflows/build-ubuntu.yml`](./.github/workflows/build-ubuntu.yml) | GitHub Actions 在线编译工作流模板 |
+| [`docs/`](./docs/) | 历史环境说明、工作流与排错记录 |
 
-**编译不在 `D:\bianyi` 里**——E 盘空间充裕（373 GB vs D 盘 66.8 GB），
-且 VS Build Tools 装在 `E:\Microsoft`，与构建产物同盘。
-依赖工具留在 D 盘（`build.ps1` 以绝对路径引用）。
-详见 `docs/编译环境说明.md`。
+## 以后怎么增减模块
 
-## 目录结构
+1. 修改 `_manifest/modules.json` 中对应模块的 `enabled`（`true`/`false`）或新增模块条目。
+2. 推送到 GitHub 后，在 **Actions → Build Soulcore (Ubuntu 24.04) → Run workflow** 手动触发编译（推送 `v*` 标签则自动发 Release）。
+3. 下载产物包部署到 `/srv/wow`，按包内 `module-sql/` 提示核对并导入所需手工 SQL。
 
-```
-E:\Soulcore\
-├── setup.ps1              一键拉取核心 + 全部模块（按锁定 commit）
-├── build.ps1              一键 configure + 编译
-├── check-updates.ps1      检查各组件相对上游落后情况
-├── install-update-task.ps1 注册每周自动检查的计划任务
-├── _manifest/
-│   └── MANIFEST.md        ⭐ 组件清单与 commit 锁定表（防丢核心）
-├── patches/               我们自己的补丁（含 dungeon-lead）
-├── configs/               服务端配置（worldserver.conf / playerbots.conf ...）
-├── sql/                   数据库改动
-├── lua_scripts/           LUA 脚本
-├── logs/                  更新检查日志（不进 git）
-└── docs/                  编译环境、改造工作流、上游同步、排错记录
-```
+## 关键前提
 
-拉取后会生成：
-
-```
-Soulcore/
-├── core/
-│   └── azerothcore-wotlk/         核心（mod-playerbots 分叉，Playerbot 分支）
-│       └── modules/               全部模块放在这里（核心 .gitignore 排除 /modules/*）
-└── build/                         编译目录与产物
-```
-
-## 为什么这样组织（三层分离）
-
-```
-第 1 层  核心    直接 clone 上游分叉，不改造、不进本仓库
-第 2 层  模块    需改造的 fork 到我们自己账号，不需改造的直接引用上游
-第 3 层  Soulcore 只放我们的独有内容
-```
-
-**为什么核心不放进本仓库？**
-
-1. 核心 `.gitignore` 已排除 `/modules/*` —— 模块天生不归核心管。
-2. 体积：核心 1600+ 源文件 + deps，塞进来会让每次改造产生巨量 diff。
-3. 升级：核心必须能持续跟上 mod-playerbots 的修复，混在一起将永远合不上。
-
-**为什么必须锁 commit？**
-上游（尤其 playerbots 生态）更新频繁。不锁定的话，今天能编过的版本
-明天可能就编不过。`MANIFEST.md` 保证任何时候都能精确复现。
-
-## ⚠️ 关键前提
-
-**核心不能用官方 AzerothCore。** `mod-playerbots` 官方要求：
-
-> All `mod-playerbots` installations require a custom fork of AzerothCore:
-> `mod-playerbots/azerothcore-wotlk` (Playerbot branch).
-> The standard AzerothCore repository will **not** work.
-
-所以 `setup.ps1` 拉的是分叉核心，官方 AZ 只作为 `upstream` 远程用于追踪上游变化。
-
-## 本机编译环境
-
-| 组件 | 路径 |
-|---|---|
-| MSVC | `E:\Microsoft\VC\Tools\MSVC\14.44.35207` |
-| vcvars64 | `E:\Microsoft\VC\Auxiliary\Build\vcvars64.bat` |
-| CMake 4.0.3 | `D:\bianyi\_依赖工具\CMake\bin\cmake.exe` |
-| Boost 1.88 | `D:\bianyi\_依赖工具\boost_1_88_0` |
-| MySQL 8.4 | `D:\bianyi\_依赖工具\MySQL\MySQL Server 8.4` |
-| OpenSSL | `D:\bianyi\_依赖工具\OpenSSL-Win64` |
-
-详见 `docs/编译环境说明.md`。若换了机器，改 `build.ps1` 顶部的路径配置即可。
-
-## 模块与上游同步
-
-需改造的模块已 fork 到 `chenyifeiai/` 下，同步上游：
-
-```powershell
-cd core\azerothcore-wotlk\modules\<模块名>
-git remote add upstream <上游地址>
-git fetch upstream
-git merge upstream/<分支>
-```
-
-改造**不要**直接改上游 clone 下来的模块目录，先 fork 再改（见 MANIFEST 第 5 节）。
-
-## 已知冲突
-
-- `mod-playerbots-world-pvp`（第三方）与 `vrzgames` 的 `pvp-life` **会抢机器人**，
-  因为前者与后者没有协调机制。当前只启用 vrzgames 系列。
-- `mod-ollama-chat` 需在 `playerbots.conf` 关闭原生闲聊，否则 AI 聊天被淹没。
-
-详见 `_manifest/MANIFEST.md` 第三节。
+- **安全感优先**：核心与全部一期 10 个模块已全部同步/复刻至 `chenyifeiai/` 名下，云端编译统统从自家仓库拉取，彻底防上游删库。
+- **必须使用分叉核心**：`chenyifeiai/azerothcore-wotlk`（同步自 `mod-playerbots/azerothcore-wotlk` 的 `Playerbot` 分支），不能用官方标准 AzerothCore。
+- **必须静态编译模块**：`-DMODULES=static -DSCRIPTS=static`（`wintergrasp` 等模块明确要求）。
+- **唯一留存提醒**：`vrzgames` 上游已隐藏/下架 `pvp-life` 和 `wintergrasp`，`chenyifeiai/` 名下同名仓库为唯一留存副本，**严禁删除**。

@@ -1,176 +1,44 @@
 # SC7.0 组件清单（MANIFEST）
 
-> **这是防丢的核心文件。** 任何时候想精确复现 SC7.0，照此表拉取即可。
-> 上游在持续更新，所以**必须锁定 commit**，而不是跟着 `master` 漂移。
+> **这是防丢与可复现的核心文档。**
+> 机读唯一事实来源已迁移至 `_manifest/modules.json`，完整候选与去留总表见 `_manifest/TEMPLATE_CATALOGUE.md`。
 >
-> 快照时间：2026-09-13
+> 最新快照时间：**2026-12-19**（目标环境：Ubuntu 24.04，GitHub Actions 在线编译 → `soulcore.ccwu.cc:/srv/wow`）
 
 ## 一、核心（第 1 层，不改造）
 
-⚠️ **重要**：`mod-playerbots` 官方明确要求使用**分叉核心**，官方 AZ 核心**不能直接用**：
+⚠️ `mod-playerbots` 必须使用**分叉核心**，官方标准 AzerothCore 不可直接替代：
 
-> All `mod-playerbots` installations require a custom fork of AzerothCore:
-> `mod-playerbots/azerothcore-wotlk` (Playerbot branch).
-> The standard AzerothCore repository will **not** work.
-
-| 组件 | 仓库 | 分支 | 锁定 commit |
-|---|---|---|---|
-| **核心（实际使用）** | `mod-playerbots/azerothcore-wotlk` | `Playerbot` | `06234df3d5ab` |
-| 官方 AZ（仅作 upstream 追踪） | `azerothcore/azerothcore-wotlk` | `master` | 不锁定，仅 `git fetch upstream` 查看 |
-
-```powershell
-git clone https://github.com/mod-playerbots/azerothcore-wotlk.git --branch=Playerbot
-cd azerothcore-wotlk
-git remote add upstream https://github.com/azerothcore/azerothcore-wotlk.git
-```
-
-## 二、模块（第 2 层）
-
-### 必须（核心功能）
-
-| 模块 | 仓库 | 分支 | 锁定 | 说明 |
+| 组件 | 仓库（自家拉取） | 分支 | 锁定 commit | 更新日期 |
 |---|---|---|---|---|
-| `mod-playerbots` | **`chenyifeiai/mod-playerbots`**（fork） | `soulcore-dev` | 跟随 fork | ✅ 已应用 dungeon-lead 补丁 |
-| `mod-ollama-chat` | **`chenyifeiai/mod-ollama-chat`**（fork） | `soulcore-dev` | 跟随 fork | ✅ 待改造 AI 聊天 |
+| **核心（实际使用）** | `chenyifeiai/azerothcore-wotlk`（同步自 `mod-playerbots/azerothcore-wotlk`） | `Playerbot` | `020e207d73eb` | 2026-12-15 |
+| 官方 AZ（仅追踪上游） | `azerothcore/azerothcore-wotlk` | `master` | 不锁定 | — |
 
-> 上游分别为 `mod-playerbots/mod-playerbots`（master）与
-> `DustinHendrickson/mod-ollama-chat`（main），已配置为各 fork 的 `upstream` 远程。
-> `mod-playerbots` 另有 `test-staging` 分支（新功能先行测试，可能不稳定）。
->
-> **注意**：这两个模块的 `Commit` 在 `setup.ps1` 中留空，表示"跟随我们自己的
-> fork 分支"。因为我们已在上面做了改造，锁死上游 commit 会覆盖掉改造。
+## 二、一期首版启用模块（第 2 层，共 10 个，全部来自 `chenyifeiai/` 自家仓）
 
-### 收藏/幻化
+全部由 `_manifest/modules.json` 驱动，在 GitHub Actions 中以 `-DMODULES=static -DSCRIPTS=static` 统一静态编译，彻底防上游删库跑路：
 
-| 模块 | 仓库 | 分支 | 说明 |
-|---|---|---|---|
-| `mod-solo-collections` | **`chenyifeiai/mod-solo-collections`**（fork） | `main` | ✅ 已切出独立历史（516 提交） |
+| 目录名 (`modules/`) | 自家仓库 | 分支 | 锁定 commit | 备注 |
+|---|---|---|---|---|
+| `mod-playerbots` | `chenyifeiai/mod-playerbots` | `master` | `43b4ac648533` | 机器人核心，已同步上游最新，不再打侵入式补丁 |
+| `mod-dungeon-lead` | `chenyifeiai/mod-playerbots-dungeon-lead` | `main` | `eec7a873341f` | 12 月新版独立模块；旧版已备份至 `backup-20260913` |
+| `mod-playerbots-city-life` | `chenyifeiai/mod-playerbots-city-life` | `main` | `ce6a05df450f` | 主城生态，与 `pvp-life` 官方协调 |
+| `mod-playerbots-pvp-life` | `chenyifeiai/mod-playerbots-pvp-life` | `main` | `0773d80f0a38` | ⚠️ 上游已隐藏/下架，严禁删本仓 |
+| `mod-playerbots-wintergrasp` | `chenyifeiai/mod-playerbots-wintergrasp` | `main` | `f313a99fb6ae` | ⚠️ 上游已隐藏/下架，严禁删本仓 |
+| `mod-ah-bot-plus` | `chenyifeiai/mod-ah-bot-plus` | `master` | `f685832994c8` | 改良拍卖行机器人 |
+| `mod-solo-collections` | `chenyifeiai/mod-solo-collections` | `main` | `52d4c8a86aca` | 军团风格幻化与账号收藏服务端 |
+| `mod-aoe-loot` | `chenyifeiai/mod-aoe-loot` | `master` | `957f9a1a6861` | 群体拾取（已复刻收归名下） |
+| `mod-quest-loot-party` | `chenyifeiai/mod-quest-loot-party` | `master` | `c3955915c76d` | 组队共享任务物品（已复刻收归名下；需验证 PR #16509 钩子） |
+| `mod-account-bound` | `chenyifeiai/mod-account-bound` | `main` | `a5a89a179730` | 账号共享体系（已复刻收归名下；静默同步并排除 `RND` 机器人） |
 
-⚠️ **幻化模块的结构变更（重要）**：
-- 原服务端模块 `haha2345/mod-solo-collections` **已归档**（archived=True），
-  后续开发并入单体仓库 **`haha2345/SoloCollectionsPlatform`** 的 `mod-solo-collections/` 子目录。
-- 但单体仓库的子目录**没有独立 git 历史**，直接拷贝会导致改造无法追踪。
-- **已处理**：用 `git subtree split -P mod-solo-collections` 从单体仓库切出独立历史
-  （516 提交），推送到 **`chenyifeiai/mod-solo-collections`**。
-  本地模块目录现在就是从这个 fork clone 的，改造可正常 commit/push。
-- `upstream` 已指向单体仓库，日后同步上游：
-  ```powershell
-  cd core\azerothcore-wotlk\modules\mod-solo-collections
-  git fetch upstream
-  # 按需手工合并 upstream/main 中 mod-solo-collections/ 的变化
-  ```
+## 三、二期 / 三期与黑名单
 
-| 组件 | 来源 | 用途 |
-|---|---|---|
-| 服务端模块 | `chenyifeiai/mod-solo-collections` | 编进 worldserver |
-| 客户端 AddOn | `haha2345/SoloCollections` 或 `SoloCollectionsPlatform/SoloCollections/` | 放进客户端 `Interface/AddOns/` |
+完整清单（二期 AI 对话与社交记忆、三期高版本候选模块、以及为保证真实感明确拒绝的模块黑名单）统一维护在 [`_manifest/TEMPLATE_CATALOGUE.md`](./TEMPLATE_CATALOGUE.md)。
 
-> **许可证注意**：C++ 部分为 **AGPL-3.0**，AddOn 为 GPL-3.0-or-later。
-> 若 SC7.0 要对外发布，需履行开源义务。
-> 该模块 fork 自 `azerothcore/mod-transmog`（base commit `33ac64b2c305`）。
+## 四、关键真实性与兼容约定
 
-### 机器人生活/PVP（vrzgames 系列，已选定）
-
-| 模块 | 仓库 | 分支 | 锁定 commit |
-|---|---|---|---|
-| `mod-playerbots-city-life` | `vrzgames/mod-playerbots-city-life` | `main` | `ce6a05df450f` |
-| `mod-playerbots-pvp-life` | `vrzgames/mod-playerbots-pvp-life` | `main` | `0773d80f0a38` |
-| `mod-playerbots-wintergrasp` | `vrzgames/mod-playerbots-wintergrasp` | `main` | `f313a99fb6ae` |
-
-✅ `city-life` 与 `pvp-life` **有官方协调机制**：共享内存级机器人预约注册表
-（shared bot reservation registry），保证两个模块**不会选中同一个机器人**。
-
-### 待定 / 未启用
-
-| 模块 | 仓库 | 状态 |
-|---|---|---|
-| `mod-playerbots-world-pvp` | `TopHatMan/mod-playerbots-world-pvp` | ⏸️ **暂不启用**，见下方冲突说明 |
-| `mod-playerbots-dungeon-lead` | `Sugyn/mod-playerbots-dungeon-lead` | ⚠️ **是补丁不是模块**，见下 |
-
-## 三、⚠️ 重要冲突与差异说明
-
-### 1. world-pvp 与 pvp-life 会抢机器人
-
-- `pvp-life` 与 `city-life` 之间有官方协调（共享预约表）。
-- `TopHatMan/mod-playerbots-world-pvp` 是**第三方独立实现**（README 里引用的还是旧地址
-  `liyunfan1223/mod-playerbots`），**与 pvp-life 没有协调声明**。
-- **结论：两者同时启用会争抢机器人。先只用 vrzgames 系列，world-pvp 留作备选。**
-
-### 2. dungeon-lead 是补丁，不是模块
-
-- 仓库里是 `mod-playerbots-dungeon-lead.patch`（187 KB），作者原话：
-  > This isn't a standalone module you clone into `modules/` - it's a patch on top of an existing…
-- 补丁针对 `mod-playerbots master @ b949b50b`，**会改 mod-playerbots 源码**（8 新文件 + 12 修改）。
-- **处理方式**：把它 apply 到我们自己 fork 的 `mod-playerbots` 上（见第 5 节）。
-- 它还需要 `acore_playerbots` 库（补丁会新建一张表），并依赖 `playerbots_dungeon_route.sql`。
-
-### 3. ollama-chat 必须关掉 playerbots 原生闲聊
-
-否则 AI 聊天会被原生随机闲聊淹没。在 `playerbots.conf` 里设置：
-
-```ini
-AiPlayerbot.EnableBroadcasts = 0
-AiPlayerbot.RandomBotTalk = 0
-AiPlayerbot.RandomBotEmote = 0
-AiPlayerbot.RandomBotSuggestDungeons = 0
-AiPlayerbot.EnableGreet = 0
-AiPlayerbot.GuildFeedback = 0
-```
-
-## 四、仓库组织策略（三层分离）
-
-```
-第 1 层  核心        → 直接 clone mod-playerbots 分叉，不改造、不进我们仓库
-第 2 层  模块        → 需改造的 fork 到 chenyifeiai/ 下；不需改造的直接引用上游
-第 3 层  Soulcore    → 只放我们的独有内容：清单、补丁、配置、SQL、LUA、文档
-```
-
-**为什么核心不进我们仓库？** 三个硬理由：
-1. 核心 `.gitignore` 已排除 `/modules/*` —— 模块天生不归核心管。
-2. 体积：核心 1600+ 源文件 + deps，塞进自己仓库会让每次改造产生巨量 diff。
-3. 升级：核心必须能持续 `git pull` 跟 mod-playerbots 的修复，混在一起将永远合不上。
-
-## 五、需要 fork 的模块
-
-按你的选择，以下模块 fork 到 `chenyifeiai/` 下改造：
-
-| fork 后的仓库 | 上游 | 改造内容 |
-|---|---|---|
-| `chenyifeiai/mod-playerbots` | `mod-playerbots/mod-playerbots` | 打 dungeon-lead 补丁 + 后续独有改造 |
-| `chenyifeiai/mod-ollama-chat` | `DustinHendrickson/mod-ollama-chat` | AI 聊天改造 |
-| `chenyifeiai/mod-solo-collections` | `haha2345/SoloCollectionsPlatform` 的 `mod-solo-collections/` | 幻化改造 |
-
-> 其他模块「都有可能改造」，建议**保持随时可 fork 的状态**：
-> 不要修改 `modules/` 下直接 clone 的上游模块，要改造时先 fork 再改。
-
-### fork 后如何与上游同步
-
-```powershell
-cd <fork 的仓库>
-git remote add upstream <上游仓库地址>
-git fetch upstream
-git merge upstream/<分支>     # 或 git rebase
-```
-
-## 六、编译要求
-
-- 所有模块必须 **`-DMODULES=static`**（wintergrasp 明确要求，且战术控制器要用
-  playerbots 的公开 AI 类）。
-- 编译配置见 `docs/编译环境说明.md`。
-
-## 七、⚠️ 提交身份提醒
-
-当前 git 全局身份与仓库所有者**不一致**：
-
-| 项 | 值 |
-|---|---|
-| git `user.name` | `chenkaiexport-rgb` |
-| git `user.email` | `chengkaiexport@gmail.com` |
-| Soulcore 仓库所有者 | `chenyifeiai` |
-
-**建议先统一**，否则提交记录会显示成另一个身份：
-
-```powershell
-git config --global user.name "chenyifeiai"
-git config --global user.email "<你的GitHub邮箱>"
-```
+1. **宁缺毋滥，一切真实**：禁用 `mod-player-bot-level-brackets`、`mod-rndbot-sync` 等强行调等级/装等的模块；在 `playerbots.conf` 关闭定期重置随机机器人等级，让机器人自然升级。
+2. **带本路线坚持 `mod-dungeon-lead`**：不与 `mod-dungeon-clear` 混用；遇到早期测试阶段未覆盖的复杂机关副本，按需补路线或真人带点机关。
+3. **冲突隔离**：禁用 `TopHatMan/mod-playerbots-world-pvp`，避免与 `mod-playerbots-pvp-life` 抢机器人。
+4. **AI 聊天方向**：目标服务器为 8 核 / 7.6G 内存无独显，二期推荐使用 `mod-llm-chatter`（异步桥接外接云端大模型），并关闭原生闲聊。
+5. **编译方式**：统一在 GitHub Actions (`ubuntu-24.04`) 在线编译，**不在目标服务器上直接重编译**；历史 Windows 本地脚本（`setup.ps1` / `build.ps1`）仅留作归档参考。
