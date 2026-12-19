@@ -24,7 +24,7 @@
 | `mod-dungeon-lead` | `chenyifeiai/mod-playerbots-dungeon-lead` | `main` | `eec7a873341f` | 12 月新版独立模块；旧版已备份至 `backup-20260913` |
 | `mod-playerbots-city-life` | `chenyifeiai/mod-playerbots-city-life` | `main` | `ce6a05df450f` | 主城生态，与 `pvp-life` 官方协调 |
 | `mod-playerbots-pvp-life` | `chenyifeiai/mod-playerbots-pvp-life` | `main` | `0773d80f0a38` | ⚠️ 上游已隐藏/下架，严禁删本仓 |
-| `mod-playerbots-wintergrasp` | `chenyifeiai/mod-playerbots-wintergrasp` | `main` | `f313a99fb6ae` | ⚠️ 上游已隐藏/下架，严禁删本仓 |
+| `mod-playerbots-wintergrasp` | `chenyifeiai/mod-playerbots-wintergrasp` | `main` | `e395eb469cca` | ⚠️ 上游已隐藏/下架，严禁删本仓（已适配 12 月新核心接口） |
 | `mod-ah-bot-plus` | `chenyifeiai/mod-ah-bot-plus` | `master` | `f685832994c8` | 改良拍卖行机器人 |
 | `mod-solo-collections` | `chenyifeiai/mod-solo-collections` | `main` | `52d4c8a86aca` | 军团风格幻化与账号收藏服务端 |
 | `mod-aoe-loot` | `chenyifeiai/mod-aoe-loot` | `master` | `957f9a1a6861` | 群体拾取（已复刻收归名下） |

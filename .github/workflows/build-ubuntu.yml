@@ -45,12 +45,13 @@ jobs:
             libmysqlclient-dev mysql-client zlib1g-dev libssl-dev libbz2-dev \
             libreadline-dev libncurses-dev libboost-all-dev
 
-      - name: Setup ccache
-        uses: actions/cache@v4
+      - name: Restore ccache
+        uses: actions/cache/restore@v4
         with:
           path: ~/.ccache
-          key: ccache-ubuntu2404-${{ github.event.inputs.build_type || 'Release' }}-${{ hashFiles('_manifest/modules.json') }}
+          key: ccache-ubuntu2404-${{ github.event.inputs.build_type || 'Release' }}-${{ hashFiles('_manifest/modules.json') }}-${{ github.run_id }}
           restore-keys: |
+            ccache-ubuntu2404-${{ github.event.inputs.build_type || 'Release' }}-${{ hashFiles('_manifest/modules.json') }}-
             ccache-ubuntu2404-${{ github.event.inputs.build_type || 'Release' }}-
             ccache-ubuntu2404-
 
@@ -126,6 +127,13 @@ jobs:
           cmake --build build --parallel "$(nproc)"
           cmake --install build
           ccache --show-stats
+
+      - name: Save ccache (always, even on build failure)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.ccache
+          key: ccache-ubuntu2404-${{ github.event.inputs.build_type || 'Release' }}-${{ hashFiles('_manifest/modules.json') }}-${{ github.run_id }}
 
       - name: Package release archive
         if: ${{ inputs.dry_run != true }}
