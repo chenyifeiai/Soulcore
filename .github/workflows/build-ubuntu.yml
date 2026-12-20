@@ -29,6 +29,13 @@ jobs:
     timeout-minutes: 90
     env:
       CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_BASEDIR: ${{ github.workspace }}
+      CCACHE_HASHDIR: "1"
+      CCACHE_MAXSIZE: 5G
+      CCACHE_SLOPPINESS: pch_defines,time_macros,include_file_mtime,include_file_ctime
+      CCACHE_COMPRESS: "1"
+      CCACHE_COMPRESSLEVEL: "3"
+      CCACHE_COMPILERCHECK: content
 
     steps:
       - name: Checkout Soulcore
@@ -60,9 +67,11 @@ jobs:
       - name: Configure ccache limits
         run: |
           mkdir -p "${CCACHE_DIR}"
-          ccache --set-config=max_size=4G
+          echo "=== Restored ccache stats ==="
+          ccache -s || true
           ccache --zero-stats
-          ccache -p | grep -E "cache_dir|max_size" || true
+          echo "=== Effective ccache config ==="
+          ccache -p | grep -E "cache_dir|base_dir|hash_dir|sloppiness|max_size|compiler_check" || true
 
       - name: Clone core and enabled modules from _manifest/modules.json
         shell: bash
@@ -121,6 +130,7 @@ jobs:
             -DCMAKE_CXX_COMPILER=g++ \
             -DCMAKE_C_COMPILER_LAUNCHER=ccache \
             -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
+            -DCMAKE_CXX_FLAGS="-fpch-preprocess" \
             -DSCRIPTS=static \
             -DMODULES=static \
             -DTOOLS_BUILD=db-only \
@@ -128,13 +138,14 @@ jobs:
 
       - name: Build and install
         run: |
-          cmake --build build --parallel "$(nproc)"
+          cmake --build build --parallel "$(nproc)" -- -k 0
           cmake --install build
-          ccache --show-stats
 
-      - name: Show ccache size before save
+      - name: Show ccache stats & size before save
         if: always()
-        run: du -sh "${CCACHE_DIR}" || true
+        run: |
+          ccache --show-stats || true
+          du -sh "${CCACHE_DIR}" || true
 
       - name: Save ccache (always, even on build failure)
         if: always()
