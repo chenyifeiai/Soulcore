@@ -109,14 +109,14 @@
       "repo": "chenyifeiai/mod-solo-collections",
       "upstream": "haha2345/SoloCollectionsPlatform",
       "branch": "main",
-      "commit": "20e16e5b4d5e",
+      "commit": "70f53160717f",
       "date": "2026-12-20",
       "folder": "mod-solo-collections",
       "phase": 1,
       "enabled": true,
       "client_requirement": "optional-addon",
       "manual_sql": "自带简体中文 module_string",
-      "realism_note": "已适配新核心坐骑钩子与冷却接口"
+      "realism_note": "已跳过机器人收藏同步并保护缺失的 #150544 随机坐骑法术，根治刷屏与 DB 积压"
     },
     {
       "id": "mod-aoe-loot",
