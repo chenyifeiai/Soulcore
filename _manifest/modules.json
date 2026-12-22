@@ -344,21 +344,6 @@
       "realism_note": "易有客服系统出戏感，按 BOSS 决定暂不启用"
     },
     {
-      "id": "mod-mythic-plus",
-      "name_zh": "大秘境钥石挑战（未启用）",
-      "repo": "silviu20092/mod-mythic-plus",
-      "upstream": "silviu20092/mod-mythic-plus",
-      "branch": "master",
-      "commit": "5fd53845e2df",
-      "date": "2026-03-23",
-      "folder": "mod-mythic-plus",
-      "phase": 3,
-      "enabled": true,
-      "client_requirement": "none",
-      "manual_sql": "未启用",
-      "realism_note": "BOSS 认为不像高版本自动掉钥匙机制，暂不启用"
-    },
-    {
       "id": "mod-item-upgrade",
       "name_zh": "装备等级升级（未启用）",
       "repo": "silviu20092/mod-item-upgrade",
