@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-21",
+  "updated_at": "2026-12-22",
   "target_os": "ubuntu-24.04",
   "target_server": "soulcore.ccwu.cc:/srv/wow",
   "ownership_policy": "self-owned-first（核心与全部 21 个启用模块均从 chenyifeiai/ 拉取，防上游删库跑路）",
@@ -113,10 +113,10 @@
       "date": "2026-12-22",
       "folder": "mod-solo-collections",
       "phase": 1,
-      "enabled": true,
+      "enabled": false,
       "client_requirement": "optional-addon",
       "manual_sql": "自带简体中文 module_string",
-      "realism_note": "已跳过机器人收藏同步并保护缺失的 #150544 随机坐骑法术，根治刷屏与 DB 积压"
+      "realism_note": "2026-12-22 版权合规移除：原模块含禁止商用声明，改由自研 Lua 方案替代"
     },
     {
       "id": "mod-aoe-loot",
@@ -349,11 +349,11 @@
       "repo": "silviu20092/mod-mythic-plus",
       "upstream": "silviu20092/mod-mythic-plus",
       "branch": "master",
-      "commit": "e2a487d358c1",
+      "commit": "5fd53845e2df",
       "date": "2026-03-23",
       "folder": "mod-mythic-plus",
       "phase": 3,
-      "enabled": false,
+      "enabled": true,
       "client_requirement": "none",
       "manual_sql": "未启用",
       "realism_note": "BOSS 认为不像高版本自动掉钥匙机制，暂不启用"

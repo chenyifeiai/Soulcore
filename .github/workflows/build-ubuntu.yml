@@ -133,7 +133,7 @@ jobs:
             -DCMAKE_CXX_FLAGS="-fpch-preprocess" \
             -DSCRIPTS=static \
             -DMODULES=static \
-            -DTOOLS_BUILD=db-only \
+            -DTOOLS_BUILD=all \
             -DWITH_WARNINGS=0
 
       - name: Build and install
