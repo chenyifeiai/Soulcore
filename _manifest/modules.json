@@ -3,14 +3,14 @@
   "updated_at": "2026-12-27",
   "target_os": "ubuntu-24.04",
   "target_server": "soulcore.ccwu.cc:/srv/wow",
-  "ownership_policy": "self-owned-first（核心与全部 25 个启用模块均从 chenyifeiai/ 拉取，防上游删库跑路）",
+  "ownership_policy": "self-owned-first（核心与全部 26 个启用模块均从 chenyifeiai/ 拉取，防上游删库跑路）",
   "core": {
     "repo": "chenyifeiai/azerothcore-wotlk",
     "upstream": "mod-playerbots/azerothcore-wotlk",
-    "branch": "Playerbot",
-    "commit": "844bbdacdee8",
-    "date": "2026-12-21",
-    "note": "mod-playerbots 专用分叉核心（官方标准 AzerothCore 不可直接替代）；已同步至 2026-12-15 上游最新"
+    "branch": "feat/page4-talents",
+    "commit": "c9d9305b15e5",
+    "date": "2026-12-27",
+    "note": "mod-playerbots 专用分叉核心（844bbdacdee8 基线 + page4-core.patch 10 文件合炉补丁）"
   },
   "modules": [
     {
@@ -273,14 +273,14 @@
       "name_zh": "官方 Lua 脚本引擎（ALE）",
       "repo": "chenyifeiai/mod-ale",
       "upstream": "azerothcore/mod-ale",
-      "branch": "master",
-      "commit": "a186f5997d95",
-      "date": "2026-11-27",
+      "branch": "feat/page4-talents",
+      "commit": "a2b93233f78f",
+      "date": "2026-12-27",
       "folder": "mod-ale",
       "phase": 4,
       "enabled": true,
       "client_requirement": "none",
-      "manual_sql": "无手工 SQL；内置静态 Lua 5.2",
+      "manual_sql": "无手工 SQL；内置静态 Lua 5.2（已合入 mod-ale-page4.patch）",
       "realism_note": "后续中文口令、战团小号经验加成、荣誉军衔与彩蛋脚本全走 Lua 热重载，免重编核心"
     },
     {
@@ -447,6 +447,21 @@
       "client_requirement": "none",
       "manual_sql": "自动导入；原生排除随机机器人",
       "realism_note": "MIT；账号累计挑战解锁全角色福利（2 项依赖额外核心钩子的小福利自动降级跳过）"
+    },
+    {
+      "id": "mod-page4-talents",
+      "name_zh": "第 4 页灵魂进阶天赋（首批：死骑/法师/萨满）",
+      "repo": "chenyifeiai/mod-page4-talents",
+      "upstream": "chenyifeiai/mod-page4-talents",
+      "branch": "main",
+      "commit": "ce1878723c5d",
+      "date": "2026-12-27",
+      "folder": "mod-page4-talents",
+      "phase": 6,
+      "enabled": true,
+      "client_requirement": "dbc-patch",
+      "manual_sql": "合炉导入 character_page4_talent / character_page4_pending_reset / creature_template_page4_summons.sql / page4_spell_wiring.sql + 58 行生产 Spell.dbc",
+      "realism_note": "自研 C++ 权威账本 + AIO 原生 N 键羊皮纸界面；与旧三页共享总天赋点、原生排除随机机器人"
     }
   ]
 }
