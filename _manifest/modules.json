@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-27",
+  "updated_at": "2026-12-28",
   "target_os": "ubuntu-24.04",
   "target_server": "soulcore.ccwu.cc:/srv/wow",
   "ownership_policy": "self-owned-first（核心与全部 26 个启用模块均从 chenyifeiai/ 拉取，防上游删库跑路）",
@@ -8,9 +8,9 @@
     "repo": "chenyifeiai/azerothcore-wotlk",
     "upstream": "mod-playerbots/azerothcore-wotlk",
     "branch": "feat/page4-talents",
-    "commit": "c9d9305b15e5",
-    "date": "2026-12-27",
-    "note": "mod-playerbots 专用分叉核心（844bbdacdee8 基线 + page4-core.patch 10 文件合炉补丁）"
+    "commit": "6bf7aab901b8",
+    "date": "2026-12-28",
+    "note": "mod-playerbots 专用分叉核心（844bbdacdee8 基线 + page4-core.patch 含三坦 83221/83621/83821 首领免暴硬隔离）"
   },
   "modules": [
     {
@@ -450,18 +450,18 @@
     },
     {
       "id": "mod-page4-talents",
-      "name_zh": "第 4 页灵魂进阶天赋（首批：死骑/法师/萨满）",
+      "name_zh": "第 4 页灵魂进阶天赋（全 10 职业 × 10 节点 = 100 节点完整版）",
       "repo": "chenyifeiai/mod-page4-talents",
       "upstream": "chenyifeiai/mod-page4-talents",
       "branch": "main",
-      "commit": "080dc9b4ff9f",
-      "date": "2026-12-27",
+      "commit": "1155af15df60",
+      "date": "2026-12-28",
       "folder": "mod-page4-talents",
       "phase": 6,
       "enabled": true,
       "client_requirement": "dbc-patch",
-      "manual_sql": "合炉导入 character_page4_talent / character_page4_pending_reset / creature_template_page4_summons.sql / page4_spell_wiring.sql + 58 行生产 Spell.dbc",
-      "realism_note": "自研 C++ 权威账本 + AIO 原生 N 键羊皮纸界面；与旧三页共享总天赋点、原生排除随机机器人"
+      "manual_sql": "合炉导入 character_page4_talent / character_page4_pending_reset / creature_template_page4_summons.sql / page4_spell_wiring.sql + 178 行生产 Spell.dbc",
+      "realism_note": "自研 C++ 权威账本 + AIO 原生 N 键标签与第 5 法术书页签；全 10 职业兼容全部 20 种族，原生排除随机机器人与无头托管自残"
     }
   ]
 }
