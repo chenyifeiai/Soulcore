@@ -1,4 +1,4 @@
-{
+﻿{
     "schema_version": 1,
     "updated_at": "2026-12-28",
     "target_os": "ubuntu-24.04",
@@ -8,7 +8,7 @@
         "repo": "chenyifeiai/azerothcore-wotlk",
         "upstream": "mod-playerbots/azerothcore-wotlk",
         "branch": "feat/glyphs-100",
-        "commit": "dd0d7dd8e657dc108ca36cadcd309bee7416e9de",
+        "commit": "b489d7fb01bb232ab70141c0986fae45edf67efb",
         "date": "2026-12-28",
         "note": "mod-playerbots 专用分叉核心（844bbdacdee8 基线 + page4-core.patch 含三坦 83221/83621/83821 首领免暴硬隔离）"
     },
@@ -19,7 +19,7 @@
             "repo": "chenyifeiai/mod-playerbots",
             "upstream": "mod-playerbots/mod-playerbots",
             "branch": "feat/living-bg-lfg-ecosystem",
-            "commit": "77729ae049dbe219e3c07208a4ceb723e114c470",
+            "commit": "277cd38e430c9cadc68c8fb5c6e8922c6e618cb5",
             "date": "2026-12-27",
             "folder": "mod-playerbots",
             "phase": 1,
@@ -169,7 +169,7 @@
             "repo": "chenyifeiai/mod-llm-chatter",
             "upstream": "Hokken/mod-llm-chatter",
             "branch": "master",
-            "commit": "eea43410623788601793812405a30eeea3c352b7",
+            "commit": "ddfb41946a2bc06242defb60b2d976484780dbd8",
             "date": "2026-12-21",
             "folder": "mod-llm-chatter",
             "phase": 2,
