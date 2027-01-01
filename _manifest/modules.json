@@ -462,6 +462,21 @@
             "client_requirement": "dbc-patch",
             "manual_sql": "合炉导入 character_page4_talent / character_page4_pending_reset / creature_template_page4_summons.sql / page4_spell_wiring.sql + 178 行生产 Spell.dbc",
             "realism_note": "自研 C++ 权威账本 + AIO 原生 N 键标签与第 5 法术书页签；全 10 职业兼容全部 20 种族，原生排除随机机器人与无头托管自残"
+        },
+        {
+            "id": "mod-worgen-twoforms",
+            "name_zh": "狼人双形态（发包层狼人↔人类外观切换，保留全身装备与幻化）",
+            "repo": "chenyifeiai/mod-worgen-twoforms",
+            "upstream": "chenyifeiai/mod-worgen-twoforms",
+            "branch": "main",
+            "commit": "9bb4c1a385ce2e0d6a4bb678e488e58f3ef53f5d",
+            "date": "2027-01-02",
+            "folder": "mod-worgen-twoforms",
+            "phase": 6,
+            "enabled": true,
+            "client_requirement": "none",
+            "manual_sql": "导入 data/sql/db-characters/2027_01_02_character_worgen_twoforms.sql 到 acore_characters；部署 conf/worgen_twoforms.conf.dist 与协同版 lua/01_Worgen_Pyrewood.lua",
+            "realism_note": "零改核心、零客户端补丁；仅发包层改写 5 字段保留真实装备与幻化，服务端始终保持狼人真身，支持 DBC 白名单人类外貌定制与存量狼人自动补发"
         }
     ]
 }
