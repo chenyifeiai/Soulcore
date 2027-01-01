@@ -1,4 +1,4 @@
-﻿{
+{
     "schema_version": 1,
     "updated_at": "2026-12-28",
     "target_os": "ubuntu-24.04",
@@ -79,7 +79,7 @@
             "repo": "chenyifeiai/mod-playerbots-wintergrasp",
             "upstream": "vrzgames/mod-playerbots-wintergrasp (已隐藏/下架)",
             "branch": "main",
-            "commit": "e395eb469cca",
+            "commit": "f1c680aa54f2",
             "date": "2026-12-19",
             "folder": "mod-playerbots-wintergrasp",
             "phase": 1,
@@ -184,7 +184,7 @@
             "repo": "chenyifeiai/mod-bot-social",
             "upstream": "Wewillsee86/mod-bot-social",
             "branch": "master",
-            "commit": "52cdad99cb55",
+            "commit": "89fee37d4a8c",
             "date": "2026-12-20",
             "folder": "mod-bot-social",
             "phase": 2,
@@ -259,7 +259,7 @@
             "repo": "chenyifeiai/mod-warband-camp",
             "upstream": "Ildourol/mod-warband-camp",
             "branch": "main",
-            "commit": "204111ff02ce",
+            "commit": "50ccff64afb9",
             "date": "2026-12-22",
             "folder": "mod-warband-camp",
             "phase": 3,
